@@ -52,13 +52,13 @@
     "id": "taby",
     "name": "Täby konstsnöspår",
     "area": "Täby, Arninge",
-    "lat": 59.473,
-    "lon": 18.14,
+    "lat": 59.484535,
+    "lon": 18.126572,
     "sources": [
       "https://www.tabykonstsnospar.se/",
       "https://www.facebook.com/tabykonstsnospar1/"
     ],
-    "coord_source": "ungefärlig, ej kontrollerad"
+    "coord_source": "Olle, OpenStreetMap: Täby konstsnöspår vid Arninge golfklubb"
   },
   {
     "id": "gardet",
