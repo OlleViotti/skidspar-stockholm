@@ -15,13 +15,13 @@
     "id": "ursvik",
     "name": "Ursvik",
     "area": "Sundbyberg",
-    "lat": 59.381,
-    "lon": 17.935,
+    "lat": 59.388801,
+    "lon": 17.959964,
     "sources": [
       "https://www.sundbybergskonstsnospar.se/",
       "https://sikskidor.se/"
     ],
-    "coord_source": "ungefärlig, ej kontrollerad"
+    "coord_source": "Olle, OpenStreetMap: parkeringen vid Ursviks aktivitetspark"
   },
   {
     "id": "saltsjobaden",
