@@ -1,6 +1,6 @@
-# Konstsnöspår i Stockholm
+# Skidspår i Stockholm
 
-Karta över konstsnöspår i Stockholmsområdet med status som uppdateras en gång om dagen.
+Karta över skidspår i Stockholmsområdet med status som uppdateras en gång om dagen.
 
 **Kartan:** https://olleviotti.github.io/skidspar-stockholm/
 
