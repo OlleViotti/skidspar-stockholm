@@ -5,7 +5,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import anthropic
@@ -14,11 +14,13 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
 TZ = ZoneInfo("Europe/Stockholm")
 VALID = {"open", "partly", "closed", "unknown"}
+LEARNED_DAYS = 21  # inlärda källor som inte gett något på så här många dagar glöms bort
 
 PROMPT = """Idag är {today}. Ta reda på den senaste statusen för konstsnöspåret
 {name} ({area}) inför skidsäsongen {season}.
 
-Börja med de här källorna, sök sedan vidare (kommun, klubb, skidspår.se, lokalnyheter):
+Börja med de här källorna, i den här ordningen (de översta har gett svar senast),
+sök sedan vidare (kommun, klubb, skidspår.se, lokalnyheter):
 {sources}
 
 Regler:
@@ -39,6 +41,42 @@ def load_json(name, default):
         return default
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def write_json(name, data):
+    with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def track_sources(track, learned):
+    """Inlärda källor (senast träffade först), sedan grundkällorna. Inga dubbletter."""
+    hits = learned.get(track["id"], {})
+    ranked = sorted(hits, key=lambda u: hits[u]["last_hit"], reverse=True)
+    out = []
+    for url in ranked + track["sources"]:
+        if url not in out:
+            out.append(url)
+    return out
+
+
+def remember_source(learned, track_id, url, today):
+    """Spara en adress som gav en daterad status."""
+    entry = learned.setdefault(track_id, {}).setdefault(url, {"first_seen": today, "hits": 0})
+    entry["hits"] += 1
+    entry["last_hit"] = today
+
+
+def prune_sources(learned, today):
+    """Stryk inlärda källor som inte gett något de senaste LEARNED_DAYS dagarna."""
+    limit = date.fromisoformat(today) - timedelta(days=LEARNED_DAYS)
+    for track_id in list(learned):
+        kept = {u: e for u, e in learned[track_id].items()
+                if date.fromisoformat(e["last_hit"]) >= limit}
+        if kept:
+            learned[track_id] = kept
+        else:
+            del learned[track_id]
 
 
 def season_label(now):
@@ -71,13 +109,13 @@ def parse_answer(text):
     url = data.get("url") or ""
     if not url.startswith("http"):
         raise ValueError("Saknar giltig länk")
-    date = data.get("date")
-    if date is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(date)):
-        date = None
+    when = data.get("date")
+    if when is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(when)):
+        when = None
     return {
         "status": data["status"],
         "text": str(data.get("text", "")).strip()[:400],
-        "date": date,
+        "date": when,
         "url": url,
     }
 
@@ -86,16 +124,18 @@ def main():
     now = datetime.now(TZ)
     tracks = load_json("spar.json", [])
     status = load_json("status.json", {"tracks": {}})
+    learned = load_json("sources.json", {})
+    today = now.strftime("%Y-%m-%d")
     client = anthropic.Anthropic()
     errors = 0
 
     for t in tracks:
         prompt = PROMPT.format(
-            today=now.strftime("%Y-%m-%d"),
+            today=today,
             name=t["name"],
             area=t["area"],
             season=season_label(now),
-            sources="\n".join(f"- {u}" for u in t["sources"]),
+            sources="\n".join(f"- {u}" for u in track_sources(t, learned)),
         )
         try:
             new = parse_answer(run_search(client, prompt))
@@ -103,6 +143,8 @@ def main():
             errors += 1
             print(f"{t['id']}: misslyckades ({e}), behåller förra statusen", file=sys.stderr)
             continue
+        if new["date"] and new["status"] != "unknown":
+            remember_source(learned, t["id"], new["url"], today)
         old = status["tracks"].get(t["id"])
         # En ny "unknown" ska inte skriva över en känd status från samma säsong.
         if new["status"] == "unknown" and old and old.get("status") != "unknown":
@@ -112,9 +154,9 @@ def main():
         print(f"{t['id']}: {new['status']} ({new['date']})")
 
     status["updated"] = now.isoformat(timespec="minutes")
-    with open(os.path.join(ROOT, "status.json"), "w", encoding="utf-8") as f:
-        json.dump(status, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    write_json("status.json", status)
+    prune_sources(learned, today)
+    write_json("sources.json", learned)
 
     if errors == len(tracks):
         sys.exit("Alla sökningar misslyckades")

@@ -31,6 +31,7 @@ jobs:
         run: |
           git config user.name "spårstatus-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add status.json
+          git add status.json sources.json
           git diff --cached --quiet || git commit -m "Uppdaterad spårstatus"
+          git pull --rebase
           git push
