@@ -27,6 +27,9 @@ Regler:
 - Använd bara uppgifter du faktiskt hittar i sökresultaten. Gissa aldrig.
 - Gamla uppgifter från förra säsongen räknas inte som aktuell status.
 - Om du inte hittar något från den här säsongen: status "unknown".
+- Skriv "text" opersonligt, som en statusrad på en karta. Aldrig "jag" eller "vi".
+  Exempel: "Ingen uppgift hittades från säsongen 2026/2027." eller
+  "Öppet sedan 3 december, 1,5 km klassiskt och skate."
 
 Svara till sist med ENBART ett JSON-objekt, utan annan text, i exakt detta format:
 {{"status": "open|partly|closed|unknown",
