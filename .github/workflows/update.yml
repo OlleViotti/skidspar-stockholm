@@ -3,7 +3,8 @@ name: Uppdatera spårstatus
 on:
   schedule:
     # Tid i UTC: 05:07 = 06:07 svensk vintertid (07:07 sommartid)
-    - cron: "7 5 * * *"
+    # Bara november–mars; 1 april–31 oktober körs inget
+    - cron: "7 5 * 1-3,11-12 *"
   workflow_dispatch: {}   # gör att du kan köra den för hand
 
 permissions:

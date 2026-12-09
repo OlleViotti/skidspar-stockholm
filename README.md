@@ -6,7 +6,7 @@ Karta över konstsnöspår i Stockholmsområdet med status som uppdateras en gå
 - `spar.json`: spåren, koordinater och källor att börja söka i
 - `status.json`: senaste status, skrivs av skriptet
 - `update_status.py`: frågar Claude med webbsökning om varje spår
-- `.github/workflows/update.yml`: kör skriptet 06:07 (vintertid)
+- `.github/workflows/update.yml`: kör skriptet 06:07 (vintertid), bara november–mars
 
 Lägga till ett spår: lägg en rad i `spar.json` och kör workflowet för hand.
 
