@@ -1,28 +1,156 @@
 [
-  {"id": "lida", "name": "Lida", "area": "Botkyrka", "lat": 59.164, "lon": 17.795,
-   "sources": ["https://lida.se/sno-och-islage/", "https://skidspar.se/stockholm/botkyrka/lida-friluftsgard"]},
-  {"id": "ursvik", "name": "Ursvik", "area": "Sundbyberg", "lat": 59.381, "lon": 17.935,
-   "sources": ["https://www.sundbybergskonstsnospar.se/", "https://sikskidor.se/"]},
-  {"id": "saltsjobaden", "name": "Saltsjöbaden", "area": "Nacka", "lat": 59.287, "lon": 18.300,
-   "sources": ["https://saltsjobadengk.se/skidarena/", "https://www.saltisskidor.se/", "https://www.facebook.com/saltisskidor/"]},
-  {"id": "agesta", "name": "Ågesta", "area": "Huddinge", "lat": 59.214, "lon": 18.083,
-   "sources": ["https://motionera.stockholm/hitta-skidspar/skidspar/agesta-skidspar", "https://www.facebook.com/AgestaMotion"]},
-  {"id": "taby", "name": "Täby konstsnöspår", "area": "Täby, Arninge", "lat": 59.473, "lon": 18.140,
-   "sources": ["https://www.tabykonstsnospar.se/", "https://www.facebook.com/tabykonstsnospar1/"]},
-  {"id": "gardet", "name": "Gärdet", "area": "Stockholm", "lat": 59.341, "lon": 18.106,
-   "sources": ["https://motionera.stockholm/hitta-skidspar/skidspar/gardets-sportfalts-skidspar"]},
-  {"id": "stadion", "name": "Stockholms stadion", "area": "Stockholm", "lat": 59.345, "lon": 18.079,
-   "sources": ["https://motionera.stockholm/hitta-skidspar/skidspar/stockholms-stadions-skidspar"]},
-  {"id": "gronsta", "name": "Grönsta gärde", "area": "Lidingö", "lat": 59.362, "lon": 18.158,
-   "sources": ["https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/skidakning/", "https://skidspar.se/stockholm/lidingo"]},
-  {"id": "rudan", "name": "Rudan", "area": "Haninge", "lat": 59.170, "lon": 18.160,
-   "sources": ["https://www.haninge.se/uppleva-och-gora/idrott-och-friluftsliv/aktiviteter/skidakning/", "https://skidspar.se/stockholm/haninge/rudans-friluftsgard"]},
-  {"id": "ekebyhov", "name": "Ekebyhov", "area": "Ekerö", "lat": 59.290, "lon": 17.620,
-   "sources": ["https://skidspar.se/stockholm/ekero/ekebyhovs-konstsnospar", "https://www.upplevekero.se/se--gora/sport--fritid/langdskidakning-i-ekero"]},
-  {"id": "brobalsta", "name": "Bro-Bålsta GK", "area": "Upplands-Bro", "lat": 59.520, "lon": 17.630,
-   "sources": ["https://skidspar.se/stockholm/upplands-bro/bro-balsta-konstsnospar"]},
-  {"id": "granasen", "name": "Granåsen", "area": "Bålsta", "lat": 59.580, "lon": 17.530,
-   "sources": ["https://www.xn--blstask-exa.se/sida/90478/granasens-konstsnospar", "https://www.skidspar.se/uppsala/habo/granasens-konstsnospar-balsta"]},
-  {"id": "haverodal", "name": "Häverödal (Lundåsvallen)", "area": "Norrtälje", "lat": 60.060, "lon": 18.600,
-   "sources": ["https://www.haverodalssk.se/", "https://skidspar.se/stockholm/norrtalje/lundasvallens-konstsnospar-haverodal"]}
+  {
+    "id": "lida",
+    "name": "Lida",
+    "area": "Botkyrka",
+    "lat": 59.16309,
+    "lon": 17.87979,
+    "sources": [
+      "https://lida.se/sno-och-islage/",
+      "https://skidspar.se/stockholm/botkyrka/lida-friluftsgard"
+    ],
+    "coord_source": "naturkartan.se: Lida friluftsgård"
+  },
+  {
+    "id": "ursvik",
+    "name": "Ursvik",
+    "area": "Sundbyberg",
+    "lat": 59.381,
+    "lon": 17.935,
+    "sources": [
+      "https://www.sundbybergskonstsnospar.se/",
+      "https://sikskidor.se/"
+    ],
+    "coord_source": "ungefärlig, ej kontrollerad"
+  },
+  {
+    "id": "saltsjobaden",
+    "name": "Saltsjöbaden",
+    "area": "Nacka",
+    "lat": 59.28621,
+    "lon": 18.24413,
+    "sources": [
+      "https://saltsjobadengk.se/skidarena/",
+      "https://www.saltisskidor.se/",
+      "https://www.facebook.com/saltisskidor/"
+    ],
+    "coord_source": "golfpass.com: Saltsjöbadens golfklubb"
+  },
+  {
+    "id": "agesta",
+    "name": "Ågesta",
+    "area": "Huddinge",
+    "lat": 59.21868,
+    "lon": 18.1088,
+    "sources": [
+      "https://motionera.stockholm/hitta-skidspar/skidspar/agesta-skidspar",
+      "https://www.facebook.com/AgestaMotion"
+    ],
+    "coord_source": "naturkartan.se: Konstsnöspåret 2,1 km Ågesta"
+  },
+  {
+    "id": "taby",
+    "name": "Täby konstsnöspår",
+    "area": "Täby, Arninge",
+    "lat": 59.473,
+    "lon": 18.14,
+    "sources": [
+      "https://www.tabykonstsnospar.se/",
+      "https://www.facebook.com/tabykonstsnospar1/"
+    ],
+    "coord_source": "ungefärlig, ej kontrollerad"
+  },
+  {
+    "id": "gardet",
+    "name": "Gärdet",
+    "area": "Stockholm",
+    "lat": 59.34142,
+    "lon": 18.10771,
+    "sources": [
+      "https://motionera.stockholm/hitta-skidspar/skidspar/gardets-sportfalts-skidspar"
+    ],
+    "coord_source": "naturkartan.se: Gärdets sportfälts skidspår"
+  },
+  {
+    "id": "stadion",
+    "name": "Stockholms stadion",
+    "area": "Stockholm",
+    "lat": 59.34554,
+    "lon": 18.07986,
+    "sources": [
+      "https://motionera.stockholm/hitta-skidspar/skidspar/stockholms-stadions-skidspar"
+    ],
+    "coord_source": "naturkartan.se: Stockholms stadions skidspår"
+  },
+  {
+    "id": "gronsta",
+    "name": "Grönsta gärde",
+    "area": "Lidingö",
+    "lat": 59.37868,
+    "lon": 18.15672,
+    "sources": [
+      "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/skidakning/",
+      "https://skidspar.se/stockholm/lidingo"
+    ],
+    "coord_source": "naturkartan.se: Grönsta gärde"
+  },
+  {
+    "id": "rudan",
+    "name": "Rudan",
+    "area": "Haninge",
+    "lat": 59.17084,
+    "lon": 18.10658,
+    "sources": [
+      "https://www.haninge.se/uppleva-och-gora/idrott-och-friluftsliv/aktiviteter/skidakning/",
+      "https://skidspar.se/stockholm/haninge/rudans-friluftsgard"
+    ],
+    "coord_source": "naturkartan.se: Rudan"
+  },
+  {
+    "id": "ekebyhov",
+    "name": "Ekebyhov",
+    "area": "Ekerö",
+    "lat": 59.28005,
+    "lon": 17.83266,
+    "sources": [
+      "https://skidspar.se/stockholm/ekero/ekebyhovs-konstsnospar",
+      "https://www.upplevekero.se/se--gora/sport--fritid/langdskidakning-i-ekero"
+    ],
+    "coord_source": "naturkartan.se: Ekebyhovsbacken"
+  },
+  {
+    "id": "brobalsta",
+    "name": "Bro-Bålsta GK",
+    "area": "Upplands-Bro",
+    "lat": 59.52328,
+    "lon": 17.59163,
+    "sources": [
+      "https://skidspar.se/stockholm/upplands-bro/bro-balsta-konstsnospar"
+    ],
+    "coord_source": "where2golf.com: Bro-Bålsta golfklubb"
+  },
+  {
+    "id": "granasen",
+    "name": "Granåsen",
+    "area": "Bålsta",
+    "lat": 59.59975,
+    "lon": 17.51521,
+    "sources": [
+      "https://www.xn--blstask-exa.se/sida/90478/granasens-konstsnospar",
+      "https://www.skidspar.se/uppsala/habo/granasens-konstsnospar-balsta"
+    ],
+    "coord_source": "naturkartan.se: Granåsen"
+  },
+  {
+    "id": "haverodal",
+    "name": "Häverödal (Lundåsvallen)",
+    "area": "Norrtälje",
+    "lat": 60.0222,
+    "lon": 18.60149,
+    "sources": [
+      "https://www.haverodalssk.se/",
+      "https://skidspar.se/stockholm/norrtalje/lundasvallens-konstsnospar-haverodal"
+    ],
+    "coord_source": "udisc.com: Lundåsvallens discgolfpark"
+  }
 ]
