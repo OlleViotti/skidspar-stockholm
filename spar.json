@@ -152,5 +152,17 @@
       "https://skidspar.se/stockholm/norrtalje/lundasvallens-konstsnospar-haverodal"
     ],
     "coord_source": "udisc.com: Lundåsvallens discgolfpark"
+  },
+  {
+    "id": "storvreta",
+    "name": "Storvreta (Skogsvallen)",
+    "area": "Uppsala",
+    "lat": 59.95368,
+    "lon": 17.71233,
+    "sources": [
+      "https://www.skidspar.se/uppsala/uppsala/skogsvallen",
+      "https://hurbra.se/skidspar-i-storvreta/"
+    ],
+    "coord_source": "komoot.com: Skogsvallen Storvreta"
   }
 ]
