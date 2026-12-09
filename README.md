@@ -2,6 +2,8 @@
 
 Karta över konstsnöspår i Stockholmsområdet med status som uppdateras en gång om dagen.
 
+**Kartan:** https://olleviotti.github.io/skidspar-stockholm/
+
 - `index.html`: kartsidan (Leaflet + OpenStreetMap)
 - `spar.json`: spåren, koordinater och källor att börja söka i
 - `status.json`: senaste status, skrivs av skriptet
