@@ -1,0 +1,18 @@
+{
+  "updated": "2026-12-09T08:40:00+01:00",
+  "tracks": {
+    "lida": {"status": "partly", "text": "700 m-slingan smygöppnad med två klassiska spår. Stängs tillfälligt efter torsdag morgon för snöproduktion. 2,3 km-slingan ej öppen.", "date": "2026-12-08", "url": "https://lida.se/sno-och-islage/"},
+    "ursvik": {"status": "open", "text": "Öppet. Stängt för allmänheten tisdag och torsdag 18.00–19.30 för ungdomsträning.", "date": "2026-12-03", "url": "https://sikskidor.se/konstsnosparet-nu-oppet-och-traningen-igang/"},
+    "saltsjobaden": {"status": "closed", "text": "Snökanonerna provkörda, behöver mer kyla. Mål att öppna till Lucia, första etapp 1,1 km.", "date": "2026-12-02", "url": "https://saltsjobadengk.se/skidarena/"},
+    "agesta": {"status": "unknown", "text": "Ingen färsk status. Behöver upp mot två veckor med minst -3 °C för att fylla 3,9 km.", "date": "2026-10-14", "url": "https://vasaloppet.se/nyheter/tidig-sno-2026-vi-guidar-dig-som-vill-trana-infor-vasaloppets-vintervecka-2027/"},
+    "taby": {"status": "unknown", "text": "Ingen färsk status. Mål att öppna före jul, startar med cirka 800 m.", "date": "2026-10-14", "url": "https://vasaloppet.se/nyheter/tidig-sno-2026-vi-guidar-dig-som-vill-trana-infor-vasaloppets-vintervecka-2027/"},
+    "gardet": {"status": "unknown", "text": "Ingen färsk status. Inget öppningsdatum, beror på ihållande minusgrader.", "date": "2026-10-14", "url": "https://vasaloppet.se/nyheter/tidig-sno-2026-vi-guidar-dig-som-vill-trana-infor-vasaloppets-vintervecka-2027/"},
+    "stadion": {"status": "unknown", "text": "Ingen färsk status. Sidan säger fortfarande stängt för säsongen 2025/2026.", "date": null, "url": "https://motionera.stockholm/hitta-skidspar/skidspar/stockholms-stadions-skidspar"},
+    "gronsta": {"status": "unknown", "text": "Ingen färsk status.", "date": null, "url": "https://skidspar.se/stockholm/lidingo"},
+    "rudan": {"status": "unknown", "text": "Ingen färsk status.", "date": null, "url": "https://skidspar.se/stockholm/haninge"},
+    "ekebyhov": {"status": "unknown", "text": "Ingen färsk status.", "date": null, "url": "https://skidspar.se/stockholm/ekero/ekebyhovs-konstsnospar"},
+    "brobalsta": {"status": "unknown", "text": "Ingen färsk status.", "date": null, "url": "https://skidspar.se/stockholm/upplands-bro/bro-balsta-konstsnospar"},
+    "granasen": {"status": "unknown", "text": "Ingen färsk status. Inga spårrapporter senaste 14 dagarna.", "date": null, "url": "https://www.xn--blstask-exa.se/sida/90492/skidlektion-i-grupp"},
+    "haverodal": {"status": "unknown", "text": "Ingen färsk status. Senaste uppdatering är förra säsongens avslutning.", "date": "2026-03-26", "url": "https://skidspar.se/stockholm/norrtalje/lundasvallens-konstsnospar-haverodal"}
+  }
+}

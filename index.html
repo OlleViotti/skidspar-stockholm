@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Konstsnöspår Stockholm</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111418;--muted:#5b636e;--line:#e3e6ea;--panel:#f6f7f9;--open:#00a05a;--partly:#ffb400;--closed:#e6261f;--unknown:#9aa3ae}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1116;--ink:#eef1f5;--muted:#9aa3ae;--line:#262c35;--panel:#161b22;--unknown:#6b7480}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr}
+header{padding:16px max(16px,env(safe-area-inset-left)) 12px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+h1{margin:0;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.upd{color:var(--muted);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-left:auto}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
+#map{min-height:0;height:100%}
+aside{border-left:1px solid var(--line);overflow-y:auto}
+ul{list-style:none;margin:0;padding:0}
+li button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;width:100%;padding:12px 16px;border-bottom:1px solid var(--line)}
+li button:hover,li button.on{background:var(--panel)}
+li button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.nm{font-weight:600}
+.dt{color:var(--muted);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tx{grid-column:2/4;color:var(--muted);font-size:14px}
+.leaflet-popup-content{font:15px/1.45 Figtree,system-ui,sans-serif;margin:14px 16px}
+.pop h3{margin:0 0 2px;font-size:18px;font-weight:800}
+.pop .ar{color:#5b636e;font-size:13px;margin-bottom:8px}
+.pop .st{display:inline-flex;align-items:center;gap:6px;font-weight:600;margin-bottom:6px}
+.pop .mt{color:#5b636e;font-size:13px;margin:6px 0}
+.pop a{font-weight:600}
+@media(max-width:760px){main{grid-template-columns:1fr;grid-template-rows:60vh auto}aside{border-left:0;border-top:1px solid var(--line);overflow:visible}body{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Konstsnöspår i Stockholm</h1>
+  <span class="upd" id="upd">Laddar status…</span>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--open)"></i>Öppet</span>
+    <span><i class="dot" style="background:var(--partly)"></i>Delvis öppet</span>
+    <span><i class="dot" style="background:var(--closed)"></i>Ej öppet</span>
+    <span><i class="dot" style="background:var(--unknown)"></i>Okänt</span>
+  </div>
+</header>
+<main>
+  <div id="map" aria-label="Karta över konstsnöspår"></div>
+  <aside><ul id="list"></ul></aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const LABEL = {open: "Öppet", partly: "Delvis öppet", closed: "Ej öppet", unknown: "Ingen färsk status"};
+const ORDER = {open: 0, partly: 1, closed: 2, unknown: 3};
+const color = s => getComputedStyle(document.documentElement).getPropertyValue("--" + s).trim();
+const esc = x => String(x ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//.test(u || "") ? u : "#";
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return "källan"; } };
+
+const map = L.map("map", {zoomControl: true}).setView([59.33, 18.0], 10);
+L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+  maxZoom: 19, subdomains: "abcd",
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bidragsgivare &copy; <a href="https://carto.com/attributions">CARTO</a>'
+}).addTo(map);
+
+function popupHtml(t, s) {
+  const date = s.date ? `Status från ${esc(s.date)}` : "Odaterad uppgift";
+  return `<div class="pop"><h3>${esc(t.name)}</h3><div class="ar">${esc(t.area)}</div>
+    <div class="st"><i class="dot" style="background:${color(s.status)}"></i>${LABEL[s.status]}</div>
+    <div>${esc(s.text)}</div><div class="mt">${date}</div>
+    <a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">Läs mer på ${esc(host(s.url))}</a></div>`;
+}
+
+Promise.all([fetch("spar.json").then(r => r.json()), fetch("status.json", {cache: "no-store"}).then(r => r.json())])
+.then(([tracks, status]) => {
+  const upd = status.updated ? new Date(status.updated) : null;
+  document.getElementById("upd").textContent = upd
+    ? "Uppdaterad " + upd.toLocaleString("sv-SE", {dateStyle: "medium", timeStyle: "short"})
+    : "";
+  const rows = tracks.map(t => ({t, s: status.tracks[t.id] || {status: "unknown", text: "Ingen uppgift ännu.", date: null, url: t.sources[0]}}))
+    .sort((a, b) => ORDER[a.s.status] - ORDER[b.s.status] || a.t.name.localeCompare(b.t.name, "sv"));
+  const markers = {};
+  const bounds = [];
+  rows.forEach(({t, s}) => {
+    const m = L.circleMarker([t.lat, t.lon], {
+      radius: s.status === "unknown" ? 8 : 11, color: "#fff", weight: 3,
+      fillColor: color(s.status), fillOpacity: 1
+    }).addTo(map).bindPopup(popupHtml(t, s)).bindTooltip(t.name, {direction: "right", offset: [10, 0]});
+    m.on("popupopen", () => select(t.id));
+    markers[t.id] = m;
+    bounds.push([t.lat, t.lon]);
+  });
+  map.fitBounds(bounds, {padding: [30, 30]});
+
+  const list = document.getElementById("list");
+  list.innerHTML = rows.map(({t, s}) => `<li><button data-id="${esc(t.id)}">
+    <i class="dot" style="background:${color(s.status)}"></i>
+    <span class="nm">${esc(t.name)}</span><span class="dt">${esc(s.date || "")}</span>
+    <span class="tx">${LABEL[s.status]}. ${esc(t.area)}</span></button></li>`).join("");
+  list.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    const m = markers[b.dataset.id];
+    map.flyTo(m.getLatLng(), 13, {duration: 0.6});
+    m.openPopup();
+  }));
+  function select(id) {
+    list.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+  }
+})
+.catch(() => { document.getElementById("upd").textContent = "Kunde inte läsa status.json"; });
+}
+</script>
+</body>
+</html>
