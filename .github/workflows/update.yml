@@ -2,8 +2,8 @@ name: Uppdatera spårstatus
 
 on:
   schedule:
-    # Tider i UTC: 05:17 och 14:17 = 06:17 och 15:17 svensk vintertid
-    - cron: "17 5,14 * * *"
+    # Tid i UTC: 05:07 = 06:07 svensk vintertid (07:07 sommartid)
+    - cron: "7 5 * * *"
   workflow_dispatch: {}   # gör att du kan köra den för hand
 
 permissions:
