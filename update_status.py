@@ -79,6 +79,19 @@ def prune_sources(learned, today):
             del learned[track_id]
 
 
+def should_replace(old, new):
+    """Avgör om ett nytt svar får ersätta den status som redan finns."""
+    if not old:
+        return True
+    if new["status"] == "unknown" and old.get("status") != "unknown":
+        return False  # "okänt" skriver aldrig över en känd status
+    if old.get("date") and not new["date"]:
+        return False  # en odaterad uppgift ersätter aldrig en daterad
+    if old.get("date") and new["date"] < old["date"]:
+        return False  # en äldre uppgift ersätter aldrig en nyare
+    return True
+
+
 def season_label(now):
     start = now.year if now.month >= 7 else now.year - 1
     return f"{start}/{start + 1}"
@@ -146,9 +159,9 @@ def main():
         if new["date"] and new["status"] != "unknown":
             remember_source(learned, t["id"], new["url"], today)
         old = status["tracks"].get(t["id"])
-        # En ny "unknown" ska inte skriva över en känd status från samma säsong.
-        if new["status"] == "unknown" and old and old.get("status") != "unknown":
-            print(f"{t['id']}: inget nytt, behåller {old['status']}")
+        if not should_replace(old, new):
+            print(f"{t['id']}: fick {new['status']} ({new['date']}), "
+                  f"behåller {old['status']} ({old.get('date')})")
             continue
         status["tracks"][t["id"]] = new
         print(f"{t['id']}: {new['status']} ({new['date']})")

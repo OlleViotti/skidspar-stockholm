@@ -2,9 +2,9 @@
   "updated": "2026-12-09T08:53+01:00",
   "tracks": {
     "lida": {
-      "status": "closed",
-      "text": "Lidas snö- och isläge-sida säger att konstsnöspåret inte är öppet för säsongen än. Snötillverkningen har börjat och snön ligger i högar innan den kan spridas och packas. Inga natursnöspår är preparerade. Säsongskortet gäller från 1 december 2026, förutsatt kyla för snöproduktion.",
-      "date": null,
+      "status": "partly",
+      "text": "700 m-slingan smygöppnad med två klassiska spår. Stängs tillfälligt efter torsdag morgon för snöproduktion. 2,3 km-slingan ej öppen.",
+      "date": "2026-12-08",
       "url": "https://lida.se/sno-och-islage/"
     },
     "ursvik": {
