@@ -2,15 +2,22 @@
   "ursvik": {
     "https://www.mitti.se/stockholm/sundbyberg/300-meter-skidspar-har-lockat-hundratals": {
       "first_seen": "2026-12-10",
-      "hits": 1,
-      "last_hit": "2026-12-10"
+      "hits": 2,
+      "last_hit": "2026-12-11"
     }
   },
   "storvreta": {
     "https://hurbra.se/skidspar-i-storvreta/": {
       "first_seen": "2026-12-10",
+      "hits": 2,
+      "last_hit": "2026-12-11"
+    }
+  },
+  "agesta": {
+    "https://www.mitti.se/stockholm/farsta/darfor-drojer-snotillverkningen-i-agesta": {
+      "first_seen": "2026-12-11",
       "hits": 1,
-      "last_hit": "2026-12-10"
+      "last_hit": "2026-12-11"
     }
   }
 }
