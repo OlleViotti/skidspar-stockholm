@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-11T18:25+01:00",
+  "updated": "2026-12-11T18:32+01:00",
   "tracks": {
     "lida": {
       "status": "partly",
-      "text": "700 m-slingan smygöppnad med två klassiska spår. Stängs tillfälligt efter torsdag morgon för snöproduktion. 2,3 km-slingan ej öppen.",
-      "date": "2026-12-08",
+      "text": "Smygöppning av konstsnöspåret med 700 m och 2,3 km, endast klassisk stil (ej skejt). Öppet fredag 11 till söndag 13 december, stänger söndag kl. 18 för snöproduktion. Spårkort krävs och spåret stängs vid snöproduktion och preparering.",
+      "date": "2026-12-11",
       "url": "https://lida.se/sno-och-islage/"
     },
     "ursvik": {
       "status": "partly",
-      "text": "Konstsnöspåret öppnade i början av december, och vid månadsskiftet var 300 meter klara. Spåret byggs ut etappvis, och hundratals skidåkare har redan besökt det.",
+      "text": "Delvis öppet: endast cirka 300 meter av konstsnöspåret var klara vid månadsskiftet, och spåret har öppnat i etapper. Hundratals skidåkare har redan åkt där. Klubben meddelade den 3 december att spåret är öppet.",
       "date": "2026-12-10",
       "url": "https://www.mitti.se/stockholm/sundbyberg/300-meter-skidspar-har-lockat-hundratals"
     },
@@ -21,7 +21,7 @@
     },
     "agesta": {
       "status": "closed",
-      "text": "Konstsnöspåret har ännu inte öppnat och snötillverkningen dröjer, enligt Mitti den 11 december 2026. Idrottsförvaltningen har tidigare uppgett att öppning hoppas ske i mitten eller andra halvan av december, om vädret tillåter.",
+      "text": "Snötillverkningen i Ågesta har inte kommit igång. Flera andra anläggningar i länet har redan dragit spår, men i Ågesta dröjer det, och orsaken framgår inte av den tillgängliga texten.",
       "date": "2026-12-11",
       "url": "https://www.mitti.se/stockholm/farsta/darfor-drojer-snotillverkningen-i-agesta"
     },
@@ -33,51 +33,51 @@
     },
     "gardet": {
       "status": "unknown",
-      "text": "Ingen uppgift hittades från säsongen 2026/2027. Stadens sida saknar daterad status, och övriga träffar gäller tidigare säsonger.",
+      "text": "Ingen uppgift hittades från säsongen 2026/2027. Kommunens sida är daterad 2026-01-26, alltså förra säsongen, och anger bara att spåret är 300–2 000 meter långt och spåras när förutsättningarna tillåter.",
       "date": null,
       "url": "https://motionera.stockholm/hitta-skidspar/skidspar/gardets-sportfalts-skidspar"
     },
     "stadion": {
       "status": "unknown",
-      "text": "Ingen uppgift hittades från säsongen 2026/2027. Kommunens sida anger bara att spåren stängde för säsongen 2025/2026.",
+      "text": "Ingen uppgift hittades från säsongen 2026/2027. Kommunens sida anger fortfarande att spåret stängde för säsongen 2025/2026.",
       "date": null,
       "url": "https://motionera.stockholm/hitta-skidspar/skidspar/stockholms-stadions-skidspar"
     },
     "gronsta": {
       "status": "unknown",
-      "text": "Ingen uppgift hittades från säsongen 2026/2027. Uppgifterna på kommunens sida och på skidspår.se saknar datum och är äldre än två veckor, så de bedöms gälla tidigare säsong.",
+      "text": "Ingen uppgift hittades från säsongen 2026/2027. Kommunens sida saknar datering för öppningsmeddelandet, och skidspår.se har inga spårrapporter för Lidingö.",
       "date": null,
       "url": "https://skidspar.se/stockholm/lidingo"
     },
     "rudan": {
       "status": "unknown",
-      "text": "Ingen uppgift hittades från säsongen 2026/2027. Kommunens sida nämner en trasig pistmaskin utan datum, och uppgiften verkar höra till förra säsongen.",
+      "text": "Ingen uppgift hittades från säsongen 2026/2027. Skidspår.se visar bara allmän anläggningsinfo, utan datum eller aktuell spårstatus. Kommunens sida nämner en trasig pistmaskin, men den uppgiften är från förra säsongen.",
       "date": null,
-      "url": "https://www.haninge.se/uppleva-och-gora/idrott-och-friluftsliv/aktiviteter/skidakning/"
+      "url": "https://skidspar.se/stockholm/haninge/rudans-friluftsgard"
     },
     "ekebyhov": {
       "status": "unknown",
-      "text": "Ingen daterad uppgift hittades från säsongen 2026/2027. Skidspår.se visar ingen spårrapport, och Ekebyhovsbackens sida anger spåret som stängt utan datum.",
+      "text": "Ingen uppgift hittades från säsongen 2026/2027. Senaste spårrapporten på skidspar.se är äldre än två veckor och saknar datum, och inget spårat-datum är angivet.",
       "date": null,
       "url": "https://skidspar.se/stockholm/ekero/ekebyhovs-konstsnospar"
     },
     "brobalsta": {
       "status": "unknown",
-      "text": "Ingen uppgift hittades från säsongen 2026/2027. Skidspår.se saknar spårrapport för anläggningen, och den senaste rapporten är äldre än två veckor.",
+      "text": "Ingen uppgift hittades från säsongen 2026/2027. Skidspår.se saknar administratör och visar inga spårningsdatum, och klubbens egna kanaler gav inga träffar för i år.",
       "date": null,
-      "url": "https://www.skidspar.se/stockholm/upplands-bro/bro-balsta-konstsnospar"
+      "url": "https://skidspar.se/stockholm/upplands-bro/bro-balsta-konstsnospar"
     },
     "granasen": {
       "status": "unknown",
-      "text": "Ingen uppgift hittades från säsongen 2026/2027. De senaste daterade uppgifterna gäller tidigare säsonger, till exempel snöproduktion klar 30 januari under förra säsongen.",
+      "text": "Ingen uppgift om spårläget hittades från säsongen 2026/2027. Klubben har bara publicerat säsongskortspris för 2026/2027 och en fixardag den 17 oktober, och de senaste snötillverkningsnyheterna gäller säsongen 2025/2026.",
       "date": null,
       "url": "https://www.xn--blstask-exa.se/sida/90478/granasens-konstsnospar"
     },
     "haverodal": {
       "status": "unknown",
-      "text": "Ingen uppgift hittades från säsongen 2026/2027. Senaste statusen på Skidspår.se är från 2026-03-26 och gäller säsongen 2025/2026, som avslutades.",
+      "text": "Ingen spårstatus hittades från säsongen 2026/2027. Klubbens startsida meddelar att pistmaskinen är servad och snötillverkningen utökad, och att spårkort finns att köpa, men den anger inte om spåren är öppna.",
       "date": null,
-      "url": "https://skidspar.se/stockholm/norrtalje/lundasvallens-konstsnospar-haverodal"
+      "url": "https://www.haverodalssk.se/"
     },
     "storvreta": {
       "status": "closed",
