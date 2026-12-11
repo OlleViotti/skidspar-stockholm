@@ -10,11 +10,18 @@ on:
 permissions:
   contents: write
 
+# Två körningar får aldrig gå samtidigt; en ny väntar tills den förra är klar.
+concurrency:
+  group: uppdatera-status
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # alltid senaste main, även när en gammal körning körs om
 
       - uses: actions/setup-python@v5
         with:
@@ -31,7 +38,12 @@ jobs:
         run: |
           git config user.name "spårstatus-bot"
           git config user.email "actions@users.noreply.github.com"
+          # Lägg de nya filerna ovanpå senaste main i stället för att slå ihop dem.
+          cp status.json sources.json "$RUNNER_TEMP"/
+          git fetch origin main
+          git reset --hard origin/main
+          cp "$RUNNER_TEMP"/status.json "$RUNNER_TEMP"/sources.json .
           git add status.json sources.json
-          git diff --cached --quiet || git commit -m "Uppdaterad spårstatus"
-          git pull --rebase
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "Uppdaterad spårstatus"
+          git push origin HEAD:main
